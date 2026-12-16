@@ -1,41 +1,35 @@
-/*
- * HumanPlayer
- *
- * Inherits from: Player
- *
- * Methods to add:
- * - makeMove()
- */
 #ifndef CHESSMASTER_HUMANPLAYER_H
 #define CHESSMASTER_HUMANPLAYER_H
 
 #include "Player.h"
-#include "Board.h"
+#include <iostream>
+using namespace std;
 
 namespace chessmaster {
 
-    class HumanPlayer : public Player {
+class HumanPlayer : public Player {
+public:
 
-    public:
+    // Constructor
+    HumanPlayer(string name, string color)
+        : Player(name, color) {
+    }
 
-        // Constructor
-        HumanPlayer(string name, string color)
-            : Player(name, color) {
-        }
+    // Get move from human player
+    void makeMove(int& startRow, int& startColumn,
+                  int& endRow, int& endColumn) {
 
-        // Make a move on the chess board
-        bool makeMove(Board& board,
-            int startRow, int startColumn,
-            int endRow, int endColumn) {
+        cout << getName() << " (" << getColor()
+             << "), enter your move:" << endl;
 
-            return board.movePiece(
-                startRow, startColumn,
-                endRow, endColumn
-            );
-        }
+        cout << "Enter starting row and column: ";
+        cin >> startRow >> startColumn;
 
-    };
+        cout << "Enter destination row and column: ";
+        cin >> endRow >> endColumn;
+    }
+};
 
 }
 
-#endif
+#endif // CHESSMASTER_HUMANPLAYER_H
