@@ -1,35 +1,48 @@
-#ifndef CHESSMASTER_HUMANPLAYER_H
-#define CHESSMASTER_HUMANPLAYER_H
+#ifndef CHESSMASTER_COMPUTERPLAYER_H
+#define CHESSMASTER_COMPUTERPLAYER_H
 
 #include "Player.h"
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
+
 using namespace std;
 
 namespace chessmaster {
 
-class HumanPlayer : public Player {
+class ComputerPlayer : public Player {
 public:
 
     // Constructor
-    HumanPlayer(string name, string color)
+    ComputerPlayer(string name, string color)
         : Player(name, color) {
+        
+        srand(time(0));
     }
 
-    // Get move from human player
+    // Get move from computer player
     void makeMove(int& startRow, int& startColumn,
                   int& endRow, int& endColumn) {
 
-        cout << getName() << " (" << getColor()
-             << "), enter your move:" << endl;
+        // Generate random starting position
+        startRow = rand() % 8;
+        startColumn = rand() % 8;
 
-        cout << "Enter starting row and column: ";
-        cin >> startRow >> startColumn;
+        // Generate random destination position
+        endRow = rand() % 8;
+        endColumn = rand() % 8;
 
-        cout << "Enter destination row and column: ";
-        cin >> endRow >> endColumn;
+        cout << getName() << " (Computer - "
+             << getColor() << ") is making a move..." << endl;
+
+        cout << "Starting position: "
+             << startRow << " " << startColumn << endl;
+
+        cout << "Destination position: "
+             << endRow << " " << endColumn << endl;
     }
 };
 
 }
 
-#endif // CHESSMASTER_HUMANPLAYER_H
+#endif // CHESSMASTER_COMPUTERPLAYER_H
