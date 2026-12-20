@@ -1,0 +1,14 @@
+# ninja log v7
+51	2299	8194913133947014	CMakeFiles/ChessMasterGUI.dir/include/chessmaster/RuleValidator.cpp.obj	c5de76d88029b369
+67	3708	8194912556978527	CMakeFiles/ChessMasterGUI.dir/src/gui/main.cpp.obj	446a6071f42c81dd
+4099	4686	8194913174404226	ChessMasterGUI.exe	4559cb1abd9961c6
+11	598	8194915192264374	build.ninja	49b2d37ae82cffe4
+11	598	8194915192194922	C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui/cmake_install.cmake	49b2d37ae82cffe4
+94	3952	8194912557239935	CMakeFiles/ChessMasterGUI.dir/src/gui/PieceRenderer.cpp.obj	3a4017b22b6213d
+38	4098	8194913133811365	CMakeFiles/ChessMasterGUI.dir/src/gui/ChessSession.cpp.obj	dd5af1570f86b090
+76	7209	8194912557056478	CMakeFiles/ChessMasterGUI.dir/src/gui/GuiApp.cpp.obj	e01e6389d0777c83
+32	500	8194915192264374	build.ninja	49b2d37ae82cffe4
+32	500	8194915192264374	C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui/cmake_install.cmake	49b2d37ae82cffe4
+35	1178	8194915193189076	ChessMasterGUI.exe	e947644847061144
+41	9601	8194928895556823	CMakeFiles/ChessMasterGUI.dir/src/gui/GuiApp.cpp.obj	e01e6389d0777c83
+9605	14322	8194928991204882	ChessMasterGUI.exe	e947644847061144

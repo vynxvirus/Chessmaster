@@ -1,0 +1,3 @@
+C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui/CMakeFiles/ChessMasterGUI.dir
+C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui/CMakeFiles/edit_cache.dir
+C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui/CMakeFiles/rebuild_cache.dir

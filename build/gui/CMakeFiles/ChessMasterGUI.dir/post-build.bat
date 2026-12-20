@@ -1,0 +1,43 @@
+@echo off
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=2& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libsfml-graphics-3.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=3& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=4& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libsfml-window-3.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=5& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=6& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libsfml-system-3.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=7& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=8& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libstdc++-6.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=9& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=10& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libgcc_s_seh-1.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=11& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=12& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libwinpthread-1.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=13& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=14& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libharfbuzz-0.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=15& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=16& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libfreetype-6.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=17& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=18& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libpng16-16.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=19& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=20& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libbrotlidec.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=21& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=22& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libbrotlicommon.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=23& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=24& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libbz2-1.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=25& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=26& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/zlib1.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=27& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=28& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libgraphite2.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=29& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=30& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libglib-2.0-0.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=31& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=32& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libintl-8.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=33& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=34& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libpcre2-8-0.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=35& goto :ABORT)
+cd /D "C:\Users\Lenovo\OneDrive\Desktop\CHESS MASTER\Chessmaster\build\gui" || (set FAIL_LINE=36& goto :ABORT)
+C:\msys64\ucrt64\bin\cmake.exe -E copy_if_different C:/msys64/ucrt64/bin/libiconv-2.dll "C:/Users/Lenovo/OneDrive/Desktop/CHESS MASTER/Chessmaster/build/gui" || (set FAIL_LINE=37& goto :ABORT)
+goto :EOF
+
+:ABORT
+set ERROR_CODE=%ERRORLEVEL%
+echo Batch file failed at line %FAIL_LINE% with errorcode %ERRORLEVEL%
+exit /b %ERROR_CODE%

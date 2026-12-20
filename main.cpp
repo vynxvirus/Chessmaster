@@ -1,48 +1,143 @@
+#include "chessmaster/Board.h"
 
-#include"raylib.h"
-const int SQ = 80;
-const int BOARD = SQ * 8;
+#include <cctype>
+#include <iostream>
+#include <sstream>
+#include <string>
 
-int main()
-{
-    InitWindow(BOARD, BOARD, "Chess Board");
-    SetTargetFPS(60);
+using namespace std;
 
-    const Color LIGHT = {240, 217, 181, 255};
-    const Color DARK  = {181, 136, 99, 255};
+namespace {
 
-    while (!WindowShouldClose())
-    {
-        BeginDrawing();
+string toLower(string text) {
+    for (char& character : text) {
+        character = static_cast<char>(tolower(static_cast<unsigned char>(character)));
+    }
+    return text;
+}
 
-        ClearBackground(RAYWHITE);
-
-        // Draw 8x8 chessboard
-        for (int row = 0; row < 8; row++)
-        {
-            for (int col = 0; col < 8; col++)
-            {
-                Color squareColor;
-
-                if ((row + col) % 2 == 0)
-                    squareColor = LIGHT;
-                else
-                    squareColor = DARK;
-
-                DrawRectangle(
-                    col * SQ,
-                    row * SQ,
-                    SQ,
-                    SQ,
-                    squareColor
-                );
-            }
-        }
-
-        EndDrawing();
+bool readCoordinates(istringstream& input, int& startRow, int& startColumn,
+                     int& endRow, int& endColumn) {
+    if (!(input >> startRow >> startColumn >> endRow >> endColumn)) {
+        return false;
     }
 
-    CloseWindow();
+    string extra;
+    return !(input >> extra);
+}
+
+void printHelp() {
+    cout << "\nCommands:\n"
+         << "  move <startRow> <startColumn> <endRow> <endColumn>\n"
+         << "  <startRow> <startColumn> <endRow> <endColumn>\n"
+         << "  reset\n"
+         << "  help\n"
+         << "  quit\n"
+         << "\nExample: move 6 0 4 0\n";
+}
+
+} // namespace
+
+int main() {
+    chessmaster::Board board;
+    string currentTurn = "White";
+
+    cout << "Chessmaster - Console Edition\n";
+    cout << "Rows and columns are numbered 0 to 7.\n";
+    printHelp();
+
+    for (;;) {
+        cout << "\n";
+        board.displayBoard();
+        cout << "\n" << currentTurn << " to move.\n";
+        cout << "> ";
+
+        string line;
+        if (!getline(cin, line)) {
+            cout << "\nExiting Chessmaster.\n";
+            break;
+        }
+
+        istringstream lineInput(line);
+        string first;
+        if (!(lineInput >> first)) {
+            continue;
+        }
+
+        string command = toLower(first);
+        if (command == "quit" || command == "exit") {
+            string extra;
+            if (lineInput >> extra) {
+                cout << "Usage: quit\n";
+                continue;
+            }
+            cout << "Exiting Chessmaster.\n";
+            break;
+        }
+
+        if (command == "help") {
+            string extra;
+            if (lineInput >> extra) {
+                cout << "Usage: help\n";
+            } else {
+                printHelp();
+            }
+            continue;
+        }
+
+        if (command == "reset") {
+            string extra;
+            if (lineInput >> extra) {
+                cout << "Usage: reset\n";
+                continue;
+            }
+            board.resetBoard();
+            currentTurn = "White";
+            cout << "Board reset. White to move.\n";
+            continue;
+        }
+
+        int startRow;
+        int startColumn;
+        int endRow;
+        int endColumn;
+        bool hasCoordinates;
+
+        if (command == "move") {
+            hasCoordinates = readCoordinates(lineInput, startRow, startColumn,
+                                             endRow, endColumn);
+        } else {
+            istringstream coordinateInput(line);
+            hasCoordinates = readCoordinates(coordinateInput, startRow,
+                                             startColumn, endRow, endColumn);
+        }
+
+        if (!hasCoordinates) {
+            cout << "Invalid move. Use: move <startRow> <startColumn> "
+                    "<endRow> <endColumn>\n";
+            continue;
+        }
+
+        chessmaster::Piece* piece = board.getPiece(startRow, startColumn);
+        if (piece == nullptr) {
+            cout << "No piece at (" << startRow << ", " << startColumn << ").\n";
+            continue;
+        }
+
+        if (piece->getColor() != currentTurn) {
+            cout << "It is " << currentTurn << "'s turn.\n";
+            continue;
+        }
+
+        if (board.movePiece(startRow, startColumn, endRow, endColumn)) {
+            cout << "Move successful.\n";
+            currentTurn = (currentTurn == "White") ? "Black" : "White";
+        } else {
+            cout << "Move failed. That move is not valid for this piece "
+                    "or the destination is out of bounds.\n";
+        }
+    }
 
     return 0;
 }
+
